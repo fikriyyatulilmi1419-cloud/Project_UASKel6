@@ -1,0 +1,11 @@
+<h1>Daftar Kafe di Sekitar</h1>
+
+{% for cafe in daftar_cafe %}
+    <div style="border: 1px solid #ccc; padding: 15px; margin-bottom: 10px;">
+        <h2>{{ cafe.name }}</h2>
+        <p><strong>Alamat:</strong> {{ cafe.address }}</p>
+        <a href="{% url 'KopiSekitar:detail-cafe' cafe.slug %}">Lihat Detail Lengkap</a>
+    </div>
+{% empty %}
+    <p>Belum ada data kafe yang tersedia.</p>
+{% endfor %}

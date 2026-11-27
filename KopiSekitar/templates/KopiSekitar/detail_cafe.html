@@ -1,0 +1,17 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <title>{{ cafe.name }} - Detail Kafe</title>
+</head>
+<body>
+    <h1>{{ cafe.name }}</h1>
+    <p><strong>Alamat:</strong> {{ cafe.address }}</p>
+    <hr>
+    <h3>Deskripsi Kafe:</h3>
+    <p>{{ cafe.description }}</p>
+
+    <br>
+    <a href="{% url 'KopiSekitar:daftar-cafe' %}">&larr; Kembali ke Daftar Kafe</a>
+</body>
+</html>

@@ -1,9 +1,10 @@
 from django.urls import path
 from . import views
 
-app_name = 'KopiSekitar'
+app_name = 'KopiSekitar' 
 
 urlpatterns = [
-    path('<slug:slug>/', views.detail_cafe, name='detail-cafe'),  
-
+    path('', views.index, name='index'),
+    path('cafe/', views.daftar_cafe, name='daftar-cafe'),
+    path('cafe/<slug:slug>/', views.detail_cafe, name='detail-cafe'),
 ]
