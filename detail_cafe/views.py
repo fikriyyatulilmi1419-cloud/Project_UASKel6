@@ -1,7 +1,6 @@
-from django.shortcuts import render
+from django.shortcuts import get_object_or_404, render
 from .models import Cafe
 
 def detail_cafe(request, slug):
-    cafe = Cafe.objects.get(slug=slug)
-    return render(request, 'detail_cafe/detail_cafe.html', {'cafe': cafe})
-
+    cafe = get_object_or_404(Cafe, slug=slug)
+    return render(request, 'detail_cafe/Detail.html', {'cafe': cafe})

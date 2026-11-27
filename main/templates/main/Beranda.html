@@ -6,15 +6,6 @@
     <title>Document</title>
 </head>
 <body>
-    <h1>Welcome to the Beranda Page</h1>
-        <ul>
-            {% for cafe in cafes %}
-            <li>
-                <a href="{% url 'detail_cafe:detail' cafe.slug %}">
-                {{ cafe.nama }}
-                </a>
-            </li>  
-             {% endfor %}
-        </ul>
+    
 </body>
 </html>
