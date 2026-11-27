@@ -3,4 +3,4 @@ from .models import Cafe
 
 def detail_cafe(request, slug):
     cafe = get_object_or_404(Cafe, slug=slug)
-    return render(request, 'detail_cafe/Detail.html', {'cafe': cafe})
+    return render(request, 'KopiSekitar/Detail.html', {'cafe': cafe})
