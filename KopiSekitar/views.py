@@ -1,5 +1,5 @@
 from django.shortcuts import render, get_object_or_404
-from .models import Cafe
+from .models import Cafe, profile
 
 
 def index(request):
@@ -15,3 +15,10 @@ def daftar_cafe(request):
 def detail_cafe(request, slug):
     cafe = get_object_or_404(Cafe, slug=slug)
     return render(request, 'KopiSekitar/detail_cafe.html', {'cafe': cafe})
+
+def profil(request):
+    identitas = profile.objects.all()
+    context = {
+        'profile': identitas,
+    }
+    return render (request, 'KopiSekitar/profile.html', context )
