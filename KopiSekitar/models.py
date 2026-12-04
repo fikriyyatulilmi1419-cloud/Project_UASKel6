@@ -14,3 +14,8 @@ class Cafe(models.Model):
 
     def __str__(self):
         return self.name
+
+class profile(models.Model):
+    name = models.CharField(max_length=50)
+    email = models.EmailField()
+    
