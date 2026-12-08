@@ -1,3 +1,4 @@
+{% load static %}
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -6,10 +7,21 @@
     <title>KopiSekitar | Kopi Terbaik di Sekitar Anda</title>
 </head>
 <body>
-    <h1>Selamat Datang di KopiSekitar</h1>
-    <p>Temukan kopi terbaik di sekitar Anda!</p>
-    <a href="{% url 'KopiSekitar:daftar-cafe' %}">Lihat Daftar Cafe</a>
-    <a href="{% url 'KopiSekitar:profil' %}">Profil</a>
     
+    <ul>
+        <li>
+            <h1>Selamat Datang di KopiSekitar</h1>
+            <p>Temukan kopi terbaik di sekitar Anda!</p>
+        </li>
+        <li>
+            <a href="{% url 'KopiSekitar:daftar-cafe' %}">Lihat Daftar Cafe</a>
+            <a href="{% url 'KopiSekitar:profil' %}">Profil</a>
+        </li>
+        <li>
+            <h2>Lokasi anda :</h2>
+            <p id="location">Menunggu lokasi...</p>
+        </li>
+    </ul>
+    <script src = "{% static 'KopiSekitar/script.js' %}"></script>
 </body>
 </html>
