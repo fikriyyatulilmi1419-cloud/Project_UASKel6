@@ -41,35 +41,14 @@
     </style>
 </head>
 <body>
-    <header>
-        <h1>Profil</h1>
-        <p>Ini adalah halaman profil</p>
-    </header>
-
-    <main>
-        <h2>Data User</h2>
-        <div class="tabel">
-            <table>
-                <thead>
-                    <tr>
-                        <th>ID</th>
-                        <th>Nama</th>
-                        <th>Email</th>
-                    </tr>
-                </thead>
-                <tbody>
-                    {% for p in profile %}
-                    <tr>
-                        <td>{{ p.id }}</td>
-                        <td>{{ p.name }}</td>
-                        <td>{{ p.email }}</td>
-                    </tr>
-                    {% empty %}
-                    <tr><td colspan="3" class="kosong">Belum ada data.</td></tr>
-                    {% endfor %}
-                </tbody>
-            </table>
+     <div>
+            <a href="{% url 'KopiSekitar:index' %}">Beranda</a>
+            <a href="{% url 'KopiSekitar:daftar-cafe' %}">Daftar Kafe</a>
         </div>
-    </main>
+    <h1>Profil</h1>
+        <p>ini adalah halaman profil</p>
+        <h1>Nama: {{ user.username }}</h1>
+        <h1>Email: {{ user.email }}</h1>
+    
 </body>
 </html>

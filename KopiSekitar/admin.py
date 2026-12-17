@@ -1,15 +1,13 @@
 from django.contrib import admin
-from .models import Cafe,Profile,Fasilitas
-
-class FasilitasInline(admin.TabularInline):
-    model = Fasilitas
-    extra = 1
+from .models import Cafe ,profile
 
 @admin.register(Cafe)
 class CafeAdmin(admin.ModelAdmin):
     list_display = ('name', 'address', 'slug')
     prepopulated_fields = {'slug': ('name',)}
-    inlines = [FasilitasInline]
-
-admin.register(Profile)
-admin.site.register(Fasilitas)
+    list_filter = ('rating',)
+    
+@admin.register(profile)
+class profileAdmin(admin.ModelAdmin):
+    list_display = ('name', 'email')
+    search_fields = ('name', 'email')
