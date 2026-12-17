@@ -1,11 +1,51 @@
-<h1>Daftar Kafe di Sekitar</h1>
+{% load static %}
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Daftar Kafe di Sekitar - KopiSekitar</title>
+</head>
+<body>
+    <nav>
+        <a href="{% url 'KopiSekitar:index' %}">KopiSekitar</a>
+        <div>
+            <a href="{% url 'KopiSekitar:index' %}">Beranda</a>
+            <a href="{% url 'KopiSekitar:profil' %}">Profil</a>
+            <button type="button" id="btn-sort-nearest">
+                Urutkan: Jarak Terdekat
+            </button>
+            {% if is_sorted_nearest %}
+                <a href="{% url 'KopiSekitar:daftar-cafe' %}">Reset Urutan</a>
+            {% endif %}
+        </div>
+    </nav>
 
-{% for cafe in daftar_cafe %}
-    <div style="border: 1px solid #ccc; padding: 15px; margin-bottom: 10px;">
-        <h2>{{ cafe.name }}</h2>
-        <p><strong>Alamat:</strong> {{ cafe.address }}</p>
-        <a href="{% url 'KopiSekitar:detail-cafe' cafe.slug %}">Lihat Detail Lengkap</a>
-    </div>
-{% empty %}
-    <p>Belum ada data kafe yang tersedia.</p>
-{% endfor %}
+    <main>
+        <h1>Daftar Kafe di Sekitar</h1>
+
+        <p id="sort-status">
+            {% if is_sorted_nearest %}
+                Diurutkan dari coffee shop terdekat berdasarkan lokasi Anda ({{ user_lat|floatformat:5 }}, {{ user_lng|floatformat:5 }}).
+            {% endif %}
+        </p>
+
+        {% for cafe in daftar_cafe %}
+            <div>
+                <div>
+                    <h2>{{ cafe.name }}</h2>
+                    {% if cafe.jarak_text %}
+                        <span>{{ cafe.jarak_text }} dari Anda</span>
+                    {% endif %}
+                </div>
+                <p><strong>Alamat:</strong> {{ cafe.address }}</p>
+                <a href="{% url 'KopiSekitar:detail-cafe' cafe.slug %}">Lihat Detail Lengkap</a>
+            </div>
+        {% empty %}
+            <p>Belum ada data kafe yang tersedia.</p>
+        {% endfor %}
+    </main>
+
+    <script src="{% static 'KopiSekitar/script.js' %}"></script>
+</body>
+</html>

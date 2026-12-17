@@ -1,10 +1,16 @@
 <!DOCTYPE html>
 <html lang="id">
 <head>
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.7.1/dist/leaflet.css">
     <meta charset="UTF-8">
     <title>{{ cafe.name }} - Detail Kafe</title>
 </head>
 <body>
+     <div>
+            <a href="{% url 'KopiSekitar:index' %}">Beranda</a>
+            <a href="{% url 'KopiSekitar:daftar-cafe' %}">Daftar Kafe</a>
+            <a href="{% url 'KopiSekitar:profil' %}">Profil</a>
+        </div>
     <h1>{{ cafe.name }}</h1>
     <p><strong>Alamat:</strong> {{ cafe.address }}</p>
     <hr>
@@ -12,6 +18,13 @@
     <p>{{ cafe.description }}</p>
 
     <br>
+    <a href = 'https://www.google.com/maps/search/?api=1&query={{ cafe.latitude }},{{ cafe.longitude }}' target="_blank">Lihat di Google Maps
+    </a>
+    <div id = "map" style="width: 100%; height: 400px;"></div>
+
+    </div>
     <a href="{% url 'KopiSekitar:daftar-cafe' %}">&larr; Kembali ke Daftar Kafe</a>
+    <script src="https://unpkg.com/leaflet@1.7.1/dist/leaflet.js"></script>
+
 </body>
 </html>
