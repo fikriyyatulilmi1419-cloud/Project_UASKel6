@@ -1,13 +1,75 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="id">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Profil</title>
+    <style>
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body {
+            font-family: 'Segoe UI', Arial, sans-serif;
+            background: #f7f1ea;
+            color: #3b2a20;
+            line-height: 1.6;
+        }
+        header {
+            background: linear-gradient(135deg, #4b2e1f, #8a5a3b);
+            color: #fff;
+            text-align: center;
+            padding: 48px 16px;
+        }
+        header h1 { font-size: 2rem; }
+        header p { opacity: 0.85; }
+        main {
+            max-width: 800px;
+            margin: 32px auto;
+            padding: 0 16px;
+        } 
+        h2 { margin-bottom: 12px; }
+        .tabel {
+            background: #fff;
+            border-radius: 14px;
+            box-shadow: 0 4px 14px rgba(75, 46, 31, 0.10);
+            overflow-x: auto;
+        }
+        table { width: 100%; border-collapse: collapse; }
+        th, td { padding: 12px 16px; text-align: left; }
+        th { background: #8a5a3b; color: #fff; }
+        td { border-bottom: 1px solid #eadfd5; }
+        tbody tr:hover { background: #fbf6f1; }
+        .kosong { text-align: center; color: #6f5d52; }
+    </style>
 </head>
 <body>
-    <h1>Profil</h1>
-        <p>ini adalah halaman profil</p>
-    
+    <header>
+        <h1>Profil</h1>
+        <p>Ini adalah halaman profil</p>
+    </header>
+
+    <main>
+        <h2>Data User</h2>
+        <div class="tabel">
+            <table>
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Nama</th>
+                        <th>Email</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for p in profile %}
+                    <tr>
+                        <td>{{ p.id }}</td>
+                        <td>{{ p.name }}</td>
+                        <td>{{ p.email }}</td>
+                    </tr>
+                    {% empty %}
+                    <tr><td colspan="3" class="kosong">Belum ada data.</td></tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </main>
 </body>
 </html>
