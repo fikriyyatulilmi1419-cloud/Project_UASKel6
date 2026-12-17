@@ -78,7 +78,21 @@ def daftar_cafe(request):
 
 def detail_cafe(request, slug):
     cafe = get_object_or_404(Cafe, slug=slug)
-    return render(request, 'KopiSekitar/detail_cafe.html', {'cafe': cafe})
+    lokasi_cafe = {
+        'name': cafe.name,
+        'address': cafe.address,
+        'latitude': cafe.latitude,
+        'longitude': cafe.longitude,
+        'slug': cafe.slug,
+    }
+    return render(
+        request,
+        'KopiSekitar/detail_cafe.html',
+        {
+            'cafe': cafe,
+            'lokasi_cafe': lokasi_cafe,
+        },
+    )
 
 def profil(request):
     identitas = profile.objects.all()

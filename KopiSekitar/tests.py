@@ -55,3 +55,33 @@ class DaftarCafeNearestTests(TestCase):
         self.assertEqual(response.status_code, 200)
         self.assertFalse(response.context['is_sorted_nearest'])
         self.assertFalse(response.context['has_location'])
+
+
+class LeafletMapViewsTests(TestCase):
+    def setUp(self):
+        self.cafe = Cafe.objects.create(
+            name='Kopi Nusantara',
+            description='Kopi spesialti lokal',
+            address='Jl. Malioboro No. 10',
+            latitude=-7.7928,
+            longitude=110.3658,
+        )
+
+    def test_index_menampilkan_peta_dan_lokasi_perangkat(self):
+        response = self.client.get(reverse('KopiSekitar:index'))
+        self.assertEqual(response.status_code, 200)
+        self.assertContains(response, 'id="location"')
+        self.assertContains(response, 'id="map"')
+        self.assertContains(response, 'leaflet.js')
+
+    def test_detail_cafe_mengirim_data_lokasi_dari_database(self):
+        response = self.client.get(
+            reverse('KopiSekitar:detail-cafe', kwargs={'slug': self.cafe.slug})
+        )
+        self.assertEqual(response.status_code, 200)
+        self.assertEqual(response.context['lokasi_cafe']['name'], 'Kopi Nusantara')
+        self.assertEqual(response.context['lokasi_cafe']['latitude'], -7.7928)
+        self.assertEqual(response.context['lokasi_cafe']['longitude'], 110.3658)
+        self.assertContains(response, 'id="data-lokasi"')
+        self.assertContains(response, 'id="map"')
+        self.assertContains(response, 'Kopi Nusantara')

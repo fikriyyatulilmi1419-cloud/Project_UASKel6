@@ -1,17 +1,30 @@
 {% load static %}
 <!DOCTYPE html>
-<html lang="en">
+<html lang="id">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>KopiSekitar | Kopi Terbaik di Sekitar Anda</title>
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+    <style>
+        #map {
+            position: relative;
+            height: 400px;
+            width: 100%;
+            border-radius: 8px;
+            border: 1px solid #d1d5db;
+            background-color: #f3f4f6;
+            overflow: hidden;
+            margin-top: 12px;
+        }
+    </style>
 </head>
 <body>
-     <div>
-            <a href="{% url 'KopiSekitar:daftar-cafe' %}">Daftar Kafe</a>
-            <a href="{% url 'KopiSekitar:profil' %}">Profil</a>
-        </div>
-    
+    <div>
+        <a href="{% url 'KopiSekitar:daftar-cafe' %}">Daftar Kafe</a>
+        <a href="{% url 'KopiSekitar:profil' %}">Profil</a>
+    </div>
+
     <ul>
         <li>
             <h1>Selamat Datang di KopiSekitar</h1>
@@ -24,8 +37,11 @@
         <li>
             <h2>Lokasi anda :</h2>
             <p id="location">Menunggu lokasi...</p>
+            <div id="map">Memuat peta...</div>
         </li>
     </ul>
-    <script src = "{% static 'KopiSekitar/script.js' %}"></script>
+
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+    <script src="{% static 'KopiSekitar/script.js' %}?v=3"></script>
 </body>
 </html>

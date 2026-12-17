@@ -8,7 +8,6 @@
 </head>
 <body>
     <nav>
-        <a href="{% url 'KopiSekitar:index' %}">KopiSekitar</a>
         <div>
             <a href="{% url 'KopiSekitar:index' %}">Beranda</a>
             <a href="{% url 'KopiSekitar:profil' %}">Profil</a>
@@ -46,6 +45,6 @@
         {% endfor %}
     </main>
 
-    <script src="{% static 'KopiSekitar/script.js' %}"></script>
+    <script src="{% static 'KopiSekitar/script.js' %}?v=3"></script>
 </body>
 </html>
