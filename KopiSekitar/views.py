@@ -99,4 +99,4 @@ def profil(request):
     context = {
         'profile': identitas,
     }
-    return render (request, 'KopiSekitar/profile.html', context )
+    return render(request, 'KopiSekitar/profile.html', context)

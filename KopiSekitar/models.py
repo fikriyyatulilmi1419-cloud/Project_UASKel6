@@ -1,5 +1,5 @@
 from django.db import models
-from django.utils.text import slugify   
+from django.utils.text import slugify
 
 class Cafe(models.Model):
     name = models.CharField(max_length=100)
@@ -24,4 +24,3 @@ class Cafe(models.Model):
 class profile(models.Model):
     name = models.CharField(max_length=50)
     email = models.EmailField()
-    
