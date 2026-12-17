@@ -1,6 +1,6 @@
 import math
 from django.shortcuts import render, get_object_or_404
-from .models import Cafe, Profile
+from .models import Cafe, profile
 
 
 def hitung_jarak_km(lat1, lon1, lat2, lon2):
@@ -95,7 +95,7 @@ def detail_cafe(request, slug):
     )
 
 def profil(request):
-    identitas = Profile.objects.all()
+    identitas = profile.objects.all()
     context = {
         'profile': identitas,
     }
