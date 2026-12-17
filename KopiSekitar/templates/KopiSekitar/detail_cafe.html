@@ -1,17 +1,47 @@
+{% load static %}
 <!DOCTYPE html>
 <html lang="id">
 <head>
     <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>{{ cafe.name }} - Detail Kafe</title>
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+    <style>
+        #map {
+            position: relative;
+            height: 400px;
+            width: 100%;
+            border-radius: 8px;
+            border: 1px solid #d1d5db;
+            background-color: #f3f4f6;
+            overflow: hidden;
+            margin: 12px 0;
+        }
+    </style>
 </head>
 <body>
+    <div>
+        <a href="{% url 'KopiSekitar:index' %}">Beranda</a>
+        <a href="{% url 'KopiSekitar:daftar-cafe' %}">Daftar Kafe</a>
+        <a href="{% url 'KopiSekitar:profil' %}">Profil</a>
+    </div>
+
     <h1>{{ cafe.name }}</h1>
     <p><strong>Alamat:</strong> {{ cafe.address }}</p>
     <hr>
     <h3>Deskripsi Kafe:</h3>
     <p>{{ cafe.description }}</p>
 
-    <br>
+    <h3>Lokasi Kafe:</h3>
+    <a href="https://www.google.com/maps/search/?api=1&query={{ cafe.latitude }},{{ cafe.longitude }}" target="_blank" rel="noopener noreferrer">
+        Lihat di Google Maps
+    </a>
+    <div id="map">Memuat peta...</div>
+
     <a href="{% url 'KopiSekitar:daftar-cafe' %}">&larr; Kembali ke Daftar Kafe</a>
+
+    {{ lokasi_cafe|json_script:"data-lokasi" }}
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+    <script src="{% static 'KopiSekitar/script.js' %}?v=3"></script>
 </body>
 </html>
