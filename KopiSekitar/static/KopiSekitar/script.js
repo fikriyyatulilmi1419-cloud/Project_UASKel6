@@ -245,6 +245,7 @@ function initKopiSekitar() {
     const locationElement = document.getElementById('location');
 
     initSortNearestButton();
+    initSortRatingButton();
 
     if (!mapElement) {
         if (locationElement) {
@@ -276,4 +277,38 @@ if (document.readyState === 'loading') {
     document.addEventListener('DOMContentLoaded', initKopiSekitar);
 } else {
     initKopiSekitar();
+}
+
+function initSortRatingButton() {
+    const sortRatingBtn = document.getElementById('btn-urut-rating');
+    const wadahCafe = document.getElementById('daftar-cafe');
+    const sortStatusEl = document.getElementById('sort-status');
+
+    if (!sortRatingBtn || !wadahCafe) {
+        return;
+    }
+
+    sortRatingBtn.addEventListener('click', function () {
+        const daftarKartu = Array.from(wadahCafe.getElementsByClassName('kartu-cafe'));
+
+        if (daftarKartu.length === 0) {
+            return;
+        }
+
+        // Urutkan dari rating terbesar ke terkecil (b - a)
+        daftarKartu.sort((a, b) => {
+            const ratingA = parseFloat((a.getAttribute('data-rating') || '0').replace(',', '.')) || 0;
+            const ratingB = parseFloat((b.getAttribute('data-rating') || '0').replace(',', '.')) || 0;
+            return ratingB - ratingA;
+        });
+
+        // Masukkan kembali kartu yang sudah terurut ke dalam wadah
+        const fragment = document.createDocumentFragment();
+        daftarKartu.forEach(kartu => fragment.appendChild(kartu));
+        wadahCafe.appendChild(fragment);
+
+        if (sortStatusEl) {
+            sortStatusEl.textContent = 'Diurutkan dari rating tertinggi ke terendah.';
+        }
+    });
 }
