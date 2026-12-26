@@ -194,6 +194,69 @@ function initDeviceLocationSection(locationElement, mapElement, hasDetailData) {
 function initSortNearestButton() {
     const sortNearestBtn = document.getElementById('btn-sort-nearest');
     const sortStatusEl = document.getElementById('sort-status');
+    const filterForm = document.getElementById('filter-form');
+    const sortSelect = document.getElementById('sort-select');
+
+    if (filterForm && sortSelect) {
+        filterForm.addEventListener('submit', function (event) {
+            if (sortSelect.value !== 'nearest') {
+                return;
+            }
+
+            const hasLat = Boolean(filterForm.querySelector('input[name="lat"]'));
+            const hasLng = Boolean(filterForm.querySelector('input[name="lng"]'));
+            if (hasLat && hasLng) {
+                return;
+            }
+
+            event.preventDefault();
+
+            if (!navigator.geolocation) {
+                if (sortStatusEl) {
+                    sortStatusEl.textContent = 'Geolokasi tidak didukung oleh browser ini.';
+                }
+                return;
+            }
+
+            const submitBtn = filterForm.querySelector('button[type="submit"]');
+            if (submitBtn) {
+                submitBtn.disabled = true;
+            }
+            if (sortStatusEl) {
+                sortStatusEl.textContent = 'Mengambil lokasi Anda...';
+            }
+
+            navigator.geolocation.getCurrentPosition(
+                function (position) {
+                    const params = new URLSearchParams();
+                    new FormData(filterForm).forEach(function (value, key) {
+                        params.append(key, value);
+                    });
+                    params.set('lat', position.coords.latitude);
+                    params.set('lng', position.coords.longitude);
+                    params.set('sort', 'nearest');
+                    window.location.href = `${filterForm.action}?${params.toString()}`;
+                },
+                function (error) {
+                    if (submitBtn) {
+                        submitBtn.disabled = false;
+                    }
+                    if (sortStatusEl) {
+                        if (error.code === error.PERMISSION_DENIED) {
+                            sortStatusEl.textContent = 'Izin lokasi ditolak. Aktifkan izin lokasi di browser untuk mengurutkan berdasarkan jarak terdekat.';
+                        } else {
+                            sortStatusEl.textContent = 'Gagal mendapatkan lokasi Anda. Silakan coba lagi.';
+                        }
+                    }
+                },
+                {
+                    enableHighAccuracy: true,
+                    timeout: 10000,
+                    maximumAge: 0,
+                }
+            );
+        });
+    }
 
     if (!sortNearestBtn) {
         return;

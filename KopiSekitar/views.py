@@ -1,6 +1,7 @@
 import math
 from django.shortcuts import render, get_object_or_404
-from .models import Cafe, profile
+from django.db.models import Q
+from .models import Cafe
 
 
 def hitung_jarak_km(lat1, lon1, lat2, lon2):
@@ -30,7 +31,41 @@ def index(request):
 
 
 def daftar_cafe(request):
-    semua_cafe = list(Cafe.objects.all())
+    queryset = Cafe.objects.all()
+
+    # 1. Filter Pencarian ("Cari kafe atau daerah")
+    query = request.GET.get('q', '').strip()
+    if query:
+        queryset = queryset.filter(
+            Q(name__icontains=query) | Q(address__icontains=query)
+        )
+
+    # 2. Filter Fasilitas ("Butuh apa aja?")
+    fasilitas = request.GET.getlist('fasilitas')
+    if 'wifi' in fasilitas:
+        queryset = queryset.filter(wifi=True)
+    if 'colokan' in fasilitas:
+        queryset = queryset.filter(colokan=True)
+    if 'outdoor' in fasilitas:
+        queryset = queryset.filter(outdoor=True)
+    if 'musala' in fasilitas:
+        queryset = queryset.filter(musala=True)
+    if 'parkir_luas' in fasilitas:
+        queryset = queryset.filter(parkir_luas=True)
+    if '24_jam' in fasilitas:
+        queryset = queryset.filter(buka_24_jam=True)
+
+    # 3. Filter Budget per minuman
+    budget = request.GET.get('budget')
+    if budget == 'under_15':
+        queryset = queryset.filter(harga_minuman__lt=15000)
+    elif budget == '15_25':
+        queryset = queryset.filter(harga_minuman__gte=15000, harga_minuman__lte=25000)
+    elif budget == 'above_25':
+        queryset = queryset.filter(harga_minuman__gt=25000)
+
+    semua_cafe = list(queryset)
+
     lat_param = request.GET.get('lat')
     lng_param = request.GET.get('lng')
     sort_mode = request.GET.get('sort')
@@ -55,17 +90,25 @@ def daftar_cafe(request):
                 has_location = True
 
                 for cafe in semua_cafe:
-                    jarak = hitung_jarak_km(
-                        user_lat, user_lng, cafe.latitude, cafe.longitude
-                    )
-                    cafe.jarak_km = jarak
-                    cafe.jarak_text = format_jarak(jarak)
-
-                if sort_mode == 'nearest':
-                    semua_cafe.sort(key=lambda c: c.jarak_km)
-                    is_sorted_nearest = True
+                    if cafe.latitude is not None and cafe.longitude is not None:
+                        jarak = hitung_jarak_km(
+                            user_lat, user_lng, cafe.latitude, cafe.longitude
+                        )
+                        cafe.jarak_km = jarak
+                        cafe.jarak_text = format_jarak(jarak)
+                    else:
+                        cafe.jarak_km = 9999.0
+                        cafe.jarak_text = "-"
         except ValueError:
             pass
+
+    if sort_mode == 'nearest' and has_location:
+        semua_cafe.sort(key=lambda c: c.jarak_km)
+        is_sorted_nearest = True
+    elif sort_mode == 'rating':
+        semua_cafe.sort(key=lambda c: c.rating or 0.0, reverse=True)
+    elif sort_mode == 'termurah':
+        semua_cafe.sort(key=lambda c: (c.harga_minuman is None, c.harga_minuman or 0))
 
     context = {
         'daftar_cafe': semua_cafe,
@@ -73,6 +116,10 @@ def daftar_cafe(request):
         'is_sorted_nearest': is_sorted_nearest,
         'user_lat': user_lat,
         'user_lng': user_lng,
+        'query': query,
+        'selected_fasilitas': fasilitas,
+        'selected_budget': budget,
+        'selected_sort': sort_mode,
     }
     return render(request, 'KopiSekitar/daftar_cafe.html', context)
 
@@ -93,10 +140,3 @@ def detail_cafe(request, slug):
             'lokasi_cafe': lokasi_cafe,
         },
     )
-
-def profil(request):
-    identitas = profile.objects.all()
-    context = {
-        'profile': identitas,
-    }
-    return render(request, 'KopiSekitar/profile.html', context)
