@@ -30,7 +30,12 @@ class Cafe(models.Model):
         help_text="Masukkan angka saja tanpa titik/koma, contoh: 20000",
     )
 
-
+    menu_favorit = models.JSONField(
+        default=list,
+        blank=True,
+        verbose_name="Menu Favorit & Harga",
+        help_text='Contoh format: [{"nama": "Kopi Susu", "harga": 18000}, {"nama": "Matcha", "harga": 22000}]'
+    )
     def save(self, *args, **kwargs):
         if not self.slug:
             self.slug = slugify(self.name)
