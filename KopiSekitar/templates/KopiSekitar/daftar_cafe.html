@@ -5,46 +5,90 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Daftar Kafe di Sekitar - KopiSekitar</title>
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
 </head>
-<body>
-    <nav>
-        <div>
-            <a href="{% url 'KopiSekitar:index' %}">Beranda</a>
-            <a href="{% url 'KopiSekitar:profil' %}">Profil</a>
-            <button type="button" id="btn-sort-nearest">
-                Urutkan: Jarak Terdekat
-            </button>
-            {% if is_sorted_nearest %}
-                <a href="{% url 'KopiSekitar:daftar-cafe' %}">Reset Urutan</a>
-            {% endif %}
+<body class="flex min-h-screen flex-col bg-[#faf6f1] text-[#3b2418] antialiased">
+    {# navbar #}
+    <nav class="bg-[#4e2e1e] text-white">
+        <div class="mx-auto flex max-w-4xl items-center gap-6 px-4 py-4">
+            <span class="mr-auto text-lg font-bold">KopiSekitar</span>
+            <a href="{% url 'KopiSekitar:index' %}" class="text-sm text-[#ead9c6] hover:text-white">Beranda</a>
         </div>
     </nav>
 
-    <main>
-        <h1>Daftar Kafe di Sekitar</h1>
+    {# header + tombol urutkan #}
+    <header class="bg-[#4e2e1e] text-white">
+        <div class="mx-auto flex max-w-4xl flex-wrap items-center justify-between gap-6 px-4 pt-6 pb-16">
+            <div>
+                <h1 class="font-serif text-4xl font-bold">Daftar Kafe di Sekitar</h1>
+                <p class="mt-2 text-[#ead9c6]">Cari tempat ngopi yang paling dekat denganmu.</p>
+                <button type="button" id="btn-sort-nearest" class="cursor-pointer mt-5 rounded-lg bg-[#e8c9a0] px-5 py-2.5 text-sm font-semibold text-[#3b2418] hover:bg-[#f3dcbc]">
+                    Urutkan: Jarak Terdekat
+                </button>
+            </div>
+            {# gambar cangkir #}
+            <svg viewBox="0 0 160 140" class="hidden w-40 sm:block" aria-hidden="true">
+                <ellipse cx="75" cy="122" rx="62" ry="9" fill="#8b5a3c"/>
+                <path d="M28 55h90v30c0 22-18 37-45 37S28 107 28 85z" fill="#f3e6d6"/>
+                <path d="M118 65h8c22 0 18 34-10 34" fill="none" stroke="#f3e6d6" stroke-width="8"/>
+                <ellipse cx="73" cy="55" rx="45" ry="8" fill="#a9744f"/>
+                <path d="M55 40c-10-13 10-18 0-32M75 40c-10-13 10-18 0-32M95 40c-10-13 10-18 0-32" fill="none" stroke="#e8c9a0" stroke-width="4" stroke-linecap="round"/>
+            </svg>
+        </div>
+    </header>
 
-        <p id="sort-status">
+    <main class="mx-auto w-full max-w-4xl flex-1 px-4 py-8">
+        <input type="search" id="cari" placeholder="Cari nama kafe atau alamat..." aria-label="Cari kafe"
+            class="relative -mt-14 mb-6 w-full rounded-xl border border-[#e6d5c3] bg-white px-5 py-3.5 shadow-lg focus:outline-none focus:ring-2 focus:ring-[#8b5a3c]">
+
+        {% if is_sorted_nearest %}
+            <a href="{% url 'KopiSekitar:daftar-cafe' %}" class="text-sm underline">Reset Urutan</a>
+        {% endif %}
+        <p id="sort-status" class="mb-4 text-sm text-[#8a6f5e]">
             {% if is_sorted_nearest %}
                 Diurutkan dari coffee shop terdekat berdasarkan lokasi Anda ({{ user_lat|floatformat:5 }}, {{ user_lng|floatformat:5 }}).
             {% endif %}
         </p>
 
-        {% for cafe in daftar_cafe %}
-            <div>
-                <div>
-                    <h2>{{ cafe.name }}</h2>
-                    {% if cafe.jarak_text %}
-                        <span>{{ cafe.jarak_text }} dari Anda</span>
-                    {% endif %}
-                </div>
-                <p><strong>Alamat:</strong> {{ cafe.address }}</p>
-                <a href="{% url 'KopiSekitar:detail-cafe' cafe.slug %}">Lihat Detail Lengkap</a>
-            </div>
-        {% empty %}
-            <p>Belum ada data kafe yang tersedia.</p>
-        {% endfor %}
+        <div class="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+            {# daftar kafe dari database #}
+            {% for cafe in daftar_cafe %}
+                <article class="kartu overflow-hidden rounded-3xl bg-white shadow-md transition hover:-translate-y-1 hover:shadow-xl">
+                    <div class="flex h-32 items-center justify-center bg-gradient-to-br from-amber-200 to-orange-300">
+                        <span class="text-5xl">☕</span>
+                    </div>
+                    <div class="p-5">
+                        {% if cafe.jarak_text %}
+                            <span class="mb-2 inline-block rounded-full bg-emerald-100 px-3 py-1 text-xs font-semibold text-emerald-800">📍 {{ cafe.jarak_text }} dari Anda</span>
+                        {% endif %}
+                        <h2 class="text-xl font-bold text-stone-900">{{ cafe.name }}</h2>
+                        <p class="mt-1 mb-5 text-sm text-stone-500">{{ cafe.address }}</p>
+                        <a href="{% url 'KopiSekitar:detail-cafe' cafe.slug %}" class="block rounded-xl bg-amber-800 py-2.5 text-center text-sm font-semibold text-white hover:bg-amber-900">
+                            Lihat Detail Lengkap →
+                        </a>
+                    </div>
+                </article>
+            {% empty %}
+                <p class="col-span-full py-6 text-[#8a6f5e]">Belum ada data kafe yang tersedia.</p>
+            {% endfor %}
+        </div>
     </main>
 
+    <footer class="border-t border-[#e6d5c3] py-5 text-center text-sm text-[#8a6f5e]">KopiSekitar</footer>
+
+    <script>
+        // fitur cari kafe
+        const cari = document.getElementById('cari');
+
+        cari.addEventListener('input', () => {
+            const kata = cari.value.toLowerCase();
+
+            for (const kartu of document.querySelectorAll('.kartu')) {
+                const cocok = kartu.textContent.toLowerCase().includes(kata);
+                kartu.style.display = cocok ? '' : 'none';
+            }
+        });
+    </script>
     <script src="{% static 'KopiSekitar/script.js' %}?v=3"></script>
 </body>
 </html>
