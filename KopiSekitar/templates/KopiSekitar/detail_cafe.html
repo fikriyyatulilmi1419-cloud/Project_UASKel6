@@ -6,42 +6,66 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>{{ cafe.name }} - Detail Kafe</title>
     <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
-    <style>
-        #map {
-            position: relative;
-            height: 400px;
-            width: 100%;
-            border-radius: 8px;
-            border: 1px solid #d1d5db;
-            background-color: #f3f4f6;
-            overflow: hidden;
-            margin: 12px 0;
-        }
-    </style>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@600&family=Quicksand:wght@500;700&display=swap">
+    <script src="https://cdn.tailwindcss.com"></script>
 </head>
-<body>
-    <div>
+<body class="max-w-md mx-auto bg-[#FFF8F0] text-[#4A2C2A] font-['Quicksand'] font-medium">
+    <div class="flex gap-4 px-5 py-3 text-sm font-bold">
         <a href="{% url 'KopiSekitar:index' %}">Beranda</a>
         <a href="{% url 'KopiSekitar:daftar-cafe' %}">Daftar Kafe</a>
-        <a href="{% url 'KopiSekitar:profil' %}">Profil</a>
     </div>
 
-    <h1>{{ cafe.name }}</h1>
-    <p><strong>Alamat:</strong> {{ cafe.address }}</p>
-    <hr>
-    <h3>Deskripsi Kafe:</h3>
-    <p>{{ cafe.description }}</p>
+    <div class="h-52 flex items-center justify-center bg-[#8B5A3C] text-[#FFF8F0] text-8xl">&#9749;</div>
 
-    <h3>Lokasi Kafe:</h3>
-    <a href="https://www.google.com/maps/search/?api=1&query={{ cafe.latitude }},{{ cafe.longitude }}" target="_blank" rel="noopener noreferrer">
-        Lihat di Google Maps
-    </a>
-    <div id="map">Memuat peta...</div>
+    <div class="px-5 py-6">
+        <h1 class="text-3xl font-['Fredoka'] font-semibold">{{ cafe.name }}</h1>
+        <p class="mt-1 text-sm">&#9734; 4,7 &middot; 1,5 km &middot; Buka sampai 23.00</p>
+        <p class="mt-3"><strong>Alamat:</strong> {{ cafe.address }}</p>
 
-    <a href="{% url 'KopiSekitar:daftar-cafe' %}">&larr; Kembali ke Daftar Kafe</a>
+        <h3 class="mt-5 text-xl font-['Fredoka'] font-semibold">Deskripsi Kafe:</h3>
+        <p class="mt-1 leading-relaxed">{{ cafe.description }}</p>
+
+        <div class="flex flex-wrap gap-2 mt-4">
+            {% for f in cafe.fasilitas_set.all %}
+                {% if f.tersedia %}
+                    <span class="px-3 py-2 rounded-xl border border-[#C08552] text-sm font-bold">{{ f.nama }}</span>
+                {% endif %}
+            {% endfor %}
+        </div>
+
+        <h3 class="mt-5 mb-2 text-xl font-['Fredoka'] font-semibold">Menu favorit</h3>
+        <div class="bg-white rounded-2xl border border-[#C08552] px-4 divide-y divide-[#C08552]">
+            <div class="flex justify-between py-3"><span>Es Kopi Susu Aren</span><b>Rp 18.000</b></div>
+            <div class="flex justify-between py-3"><span>Americano</span><b>Rp 15.000</b></div>
+            <div class="flex justify-between py-3"><span>Roti Bakar Cokelat</span><b>Rp 16.000</b></div>
+        </div>
+
+        <h3 class="mt-5 text-xl font-['Fredoka'] font-semibold">Lokasi Kafe:</h3>
+        <div id="map" class="relative z-0 w-full h-64 my-3 overflow-hidden rounded-2xl border border-[#C08552] bg-gray-100">Memuat peta...</div>
+
+        <a href="https://www.google.com/maps/search/?api=1&query={{ cafe.latitude }},{{ cafe.longitude }}" target="_blank" rel="noopener noreferrer"
+           class="block w-full py-4 rounded-2xl bg-[#8B5A3C] text-[#FFF8F0] text-center font-bold">
+            Gas ke sana
+        </a>
+        <button type="button" onclick="kasihRating(this)"
+                class="w-full mt-3 py-3.5 rounded-2xl border-2 border-[#8B5A3C] font-bold">
+            Kasih rating
+        </button>
+
+        <a href="{% url 'KopiSekitar:daftar-cafe' %}" class="inline-block mt-4 text-sm underline">&larr; Kembali ke Daftar Kafe</a>
+    </div>
 
     {{ lokasi_cafe|json_script:"data-lokasi" }}
     <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
     <script src="{% static 'KopiSekitar/script.js' %}?v=3"></script>
+    <script>
+        // rating belum disimpan ke database
+        function kasihRating(tombol) {
+            var nilai = prompt('Kasih rating 1 sampai 5');
+            if (nilai >= 1 && nilai <= 5) {
+                tombol.textContent = 'Rating kamu: ' + nilai;
+            }
+        }
+    </script>
 </body>
 </html>
