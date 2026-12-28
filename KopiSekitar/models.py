@@ -2,6 +2,13 @@ from django.db import models
 from django.utils.text import slugify
 from django.core.validators import MinValueValidator, MaxValueValidator
 
+
+def validate_max_3_menu(value):
+    if not isinstance(value, list):
+        raise ValidationError("Format menu harus berupa list JSON (contoh: [{'nama': 'Kopi', 'harga': 15000}]).")
+    if len(value) > 3:
+        raise ValidationError(f"Maksimal hanya boleh memasukkan 3 menu favorit (saat ini terisi {len(value)} menu).")
+
 class Cafe(models.Model):
     name = models.CharField(max_length=100)
     description = models.TextField()
@@ -33,8 +40,9 @@ class Cafe(models.Model):
     menu_favorit = models.JSONField(
         default=list,
         blank=True,
-        verbose_name="Menu Favorit & Harga",
-        help_text='Contoh format: [{"nama": "Kopi Susu", "harga": 18000}, {"nama": "Matcha", "harga": 22000}]'
+        validators=[validate_max_3_menu],
+        verbose_name="Menu Favorit & Harga (Maks. 3)",
+        help_text='Maksimal 3 menu. Contoh: [{"nama": "Kopi Susu", "harga": 18000}, {"nama": "Matcha", "harga": 22000}]'
     )
     def save(self, *args, **kwargs):
         if not self.slug:
